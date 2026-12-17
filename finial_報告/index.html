@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nand2Tetris 課程總結報告 | 111410510</title>
+  <meta name="description" content="115學年上學期 計算機結構 Nand2Tetris 作業總結報告。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb; --paper:#fff; --ink:#18212b; --muted:#5a6672; --line:#dbe3ec;
+      --accent:#1f5f8b; --accent-soft:#eaf2f8; --accent2:#2f7d5c; --warm:#b86a3c; --max:1280px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"IBM Plex Sans","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .nav{position:sticky;top:0;z-index:30;background:rgba(246,248,251,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+    .nav-inner{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:18px;color:var(--ink)} .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+    .nav-links a{color:var(--muted);font-weight:500} .nav-links a:hover{color:var(--accent);text-decoration:none}
+    .hero{padding:34px 0 24px;background:linear-gradient(180deg,#edf4f9 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+    .eyebrow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);background:#fff;border:1px solid #cfe0ee;padding:6px 12px;border-radius:4px;margin-bottom:14px}
+    h1{margin:0 0 10px;font-size:clamp(30px,4.8vw,50px);line-height:1.18;font-weight:800}
+    .lead{max-width:920px;color:#3f4b57;margin:0 0 20px;font-size:18px}
+    .meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .meta-item{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+    .meta-k{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:700;letter-spacing:.04em}
+    .meta-v{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+    .meta-v a{word-break:break-word}
+    .ppt-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #bfd5e6;border-left:6px solid var(--accent);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+    .ppt-label{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.08em;margin-bottom:4px}
+    .ppt-title{font-size:18px;font-weight:800;color:var(--ink)}
+    .ppt-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+    .ppt-link:hover{background:#184e73;text-decoration:none;color:#fff}
+    .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start;padding:28px 0 40px}
+    .toc{position:sticky;top:74px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 16px}
+    .toc h2{margin:0 0 10px;font-size:16px}
+    .toc .toc-group{margin-top:14px}
+    .toc .toc-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:8px;font-family:"IBM Plex Mono",monospace}
+    .toc ul{list-style:none;margin:0;padding:0}
+    .toc li{margin:0}
+    .toc a{display:block;padding:7px 10px;border-radius:6px;color:#33424f;font-size:14px;line-height:1.4}
+    .toc a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+    .toc .sub a{padding-left:14px;font-size:13px;color:#4a5966}
+    .content{min-width:0}
+    section{padding:28px 0;border-bottom:1px solid var(--line)} section:last-child{border-bottom:none}
+    .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:500;letter-spacing:.08em;margin-bottom:8px}
+    .section-title{margin:0 0 10px;font-size:30px;line-height:1.2;font-weight:800}
+    .section-desc{margin:0 0 22px;color:var(--muted);max-width:900px;font-size:16px}
+    .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .summary-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}
+    .summary-card .num{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+    .summary-card h3{margin:0 0 6px;font-size:18px}
+    .summary-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+    .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    .flow-step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 12px}
+    .flow-step .p{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);margin-bottom:6px;font-weight:500}
+    .flow-step h3{margin:0 0 5px;font-size:16px;line-height:1.35}
+    .flow-step p{margin:0;font-size:12px;color:var(--muted);line-height:1.65}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+    .btn{appearance:none;border:1px solid #cfd9e3;background:#fff;color:#33424f;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+    .btn:hover{border-color:#9fb7cd;color:var(--accent);background:#f7fbff}
+    .hint{font-size:13px;color:var(--muted)}
+    .projects{display:flex;flex-direction:column;gap:10px}
+    details.project{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    details.project[open]{box-shadow:0 2px 8px rgba(23,33,43,.04)}
+    summary.project-sum{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:flex-start;gap:14px}
+    summary.project-sum::-webkit-details-marker{display:none}
+    .sum-left{min-width:92px}
+    .project-id{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:600;margin-bottom:4px}
+    .sum-main{flex:1;min-width:0}
+    .sum-main h3{margin:0 0 4px;font-size:20px;line-height:1.3}
+    .sum-main p{margin:0;color:var(--muted);font-size:14px}
+    .sum-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    .plink{font-size:13px;font-weight:600;white-space:nowrap}
+    .chev{width:28px;height:28px;border-radius:6px;border:1px solid #dbe3ec;display:flex;align-items:center;justify-content:center;color:#60707f;font-size:14px;flex:0 0 auto}
+    details[open] .chev{transform:rotate(90deg);background:#f4f8fb}
+    .project-body{padding:0 18px 18px 18px;border-top:1px solid #e8edf2}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 14px}
+    .tag{font-size:12px;padding:4px 9px;background:#f3f6f9;border:1px solid #e3e8ee;color:#52606d;border-radius:999px;font-family:"IBM Plex Mono",monospace}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .detail{background:#fbfcfd;border:1px solid #e7ecf1;border-radius:10px;padding:16px}
+    .detail h4{margin:0 0 10px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+    .dot.learn{background:var(--accent2)}
+    .detail ul{margin:0;padding-left:18px;font-size:14px;color:#42505d;line-height:1.8}
+    .detail li{margin-bottom:6px}.detail li:last-child{margin-bottom:0}
+    .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+    .note .label{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--warm);margin-bottom:8px;font-weight:500}
+    .note h3{margin:0 0 8px;font-size:20px}
+    .note p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.8}
+    .note a{font-size:14px;font-weight:600}
+    .takeaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .takeaway{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:18px 20px}
+    .takeaway h3{margin:0 0 8px;font-size:18px}
+    .takeaway p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media (max-width: 1080px){
+      .layout{grid-template-columns:1fr}
+      .toc{position:static}
+      .toc ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+      .toc .toc-group{margin-top:10px}
+      .toc .toc-label{grid-column:1/-1}
+    }
+    @media (max-width: 860px){
+      .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .summary-grid,.notes,.takeaways,.detail-grid{grid-template-columns:1fr}
+      .toc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 640px){
+      .wrap{padding:0 16px}
+      .nav-inner{padding:12px 16px}
+      .meta,.flow,.toc ul{grid-template-columns:1fr}
+      .section-title{font-size:26px}
+      .sum-right .plink{display:none}
+      summary.project-sum{padding:14px 14px}
+      .project-body{padding:0 14px 14px}
+    }
+    @media print{
+      .nav,.toolbar,.chev{display:none !important}
+      .layout{grid-template-columns:1fr}
+      .toc{position:static;border:1px solid #ccc}
+      details.project{break-inside:avoid}
+      details.project:not([open]) .project-body{display:block}
+      body{background:#fff}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Nand2Tetris <span>課程總結報告</span></div>
+      <div class="nav-links">
+        <a href="#summary">課程總覽</a>
+        <a href="#map">學習路徑</a>
+        <a href="#projects">作業整理</a>
+        <a href="#notes">補充紀錄</a>
+        <a href="#takeaways">學習收穫</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="ppt-banner">
+        <div>
+          <div class="ppt-label">REPORT SLIDES</div>
+      <div class="eyebrow">115 學年上學期｜計算機結構（Nand2Tetris）</div>
+      <h1>從 NAND 到可執行程式的電腦系統</h1>
+      <p class="lead">本報告整理本學期 Project 01–13 的作業內容。重點是實際走過一條完整路徑：<strong>硬體邏輯 → CPU → 組譯器 → 虛擬機 → 編譯器 → 作業系統</strong>，理解程式如何從高階語言一路落到硬體執行。</p>
+          <div class="ppt-title">課程報告 PPT（Canva）</div>
+        </div>
+        <a class="ppt-link" href="https://canva.link/yo2fvr930t8z8hp" target="_blank" rel="noopener">開啟簡報 →</a>
+      </div>
+      <div class="meta">
+        <div class="meta-item"><div class="meta-k">課程</div><div class="meta-v">計算機結構</div></div>
+        <div class="meta-item"><div class="meta-k">學生</div><div class="meta-v">劉甄娜（111410510）</div></div>
+        <div class="meta-item"><div class="meta-k">學校 / 系所</div><div class="meta-v">金門大學 資訊工程學系</div></div>
+        <div class="meta-item"><div class="meta-k">指導教授</div><div class="meta-v"><a href="https://www.nqu.edu.tw/educsie/index.php?act=blog&code=list&ids=4" target="_blank" rel="noopener">陳鍾誠 教授</a></div></div>
+        <div class="meta-item"><div class="meta-k">作業倉庫</div><div class="meta-v"><a href="https://github.com/znn-07/_10" target="_blank" rel="noopener">github.com/znn-07/_10</a></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <h2>目錄</h2>
+      <div class="toc-group">
+        <div class="toc-label">報告章節</div>
+        <ul>
+          <li><a href="#summary">課程總覽</a></li>
+          <li><a href="#map">學習路徑</a></li>
+          <li><a href="#projects">作業整理（P01–P13）</a></li>
+          <li><a href="#notes">補充筆記</a></li>
+          <li><a href="#takeaways">學習收穫</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-label">作業快速跳轉</div>
+        <ul class="sub">
+          <li><a href="#p01">P01 邏輯閘</a></li>
+          <li><a href="#p02">P02 ALU</a></li>
+          <li><a href="#p03">P03 記憶體</a></li>
+          <li><a href="#p04">P04 機器語言</a></li>
+          <li><a href="#p05">P05 CPU / Computer</a></li>
+          <li><a href="#p06">P06 Assembler</a></li>
+          <li><a href="#p07">P07 VM I</a></li>
+          <li><a href="#p08">P08 VM II</a></li>
+          <li><a href="#p09">P09 Jack 程式</a></li>
+          <li><a href="#p10">P10 Compiler I</a></li>
+          <li><a href="#p11">P11 Compiler II</a></li>
+          <li><a href="#p12">P12 OS</a></li>
+          <li><a href="#p13">P13 總結延伸</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="summary">
+        <div class="kicker">01 / COURSE OVERVIEW</div>
+        <h2 class="section-title">這門課在做什麼？</h2>
+        <p class="section-desc">Nand2Tetris 的目標是從最基本的 NAND 邏輯閘開始，逐步搭建出一台能執行程式的 Hack Computer。每個專案都對應電腦系統中的一層，讓我們看見「高階程式」如何最後落到「硬體訊號」。</p>
+        <div class="summary-grid">
+          <div class="summary-card"><div class="num">1</div><h3>做中學的系統課</h3><p>每一章都實際做出可測試成果：HDL 電路、組合語言、組譯器、VM 翻譯、編譯器與 OS。</p></div>
+          <div class="summary-card"><div class="num">2</div><h3>每層都有明確介面</h3><p>上一層只需要知道下一層提供什麼功能，不必知道細節，實際練習抽象化（abstraction）。</p></div>
+          <div class="summary-card"><div class="num">3</div><h3>能追到最底層</h3><p>程式的函式呼叫、運算、繪圖與輸入，都能一路追到 VM、組合語言、機器碼與邏輯閘。</p></div>
+        </div>
+      </section>
+
+      <section id="map">
+        <div class="kicker">02 / LEARNING PATH</div>
+        <h2 class="section-title">學習路徑（由下而上）</h2>
+        <p class="section-desc">下面這條路徑，就是本學期作業串起來的完整電腦系統。</p>
+        <div class="flow">
+          <div class="flow-step"><div class="p">P01-P03</div><h3>硬體基礎</h3><p>邏輯閘、ALU、暫存器、記憶體、PC</p></div>
+          <div class="flow-step"><div class="p">P04-P05</div><h3>機器與架構</h3><p>Hack 組合語言、CPU、Computer</p></div>
+          <div class="flow-step"><div class="p">P06</div><h3>Assembler</h3><p>把 .asm 翻譯成 .hack 機器碼</p></div>
+          <div class="flow-step"><div class="p">P07-P08</div><h3>VM Translator</h3><p>堆疊運算、分支、函式呼叫</p></div>
+          <div class="flow-step"><div class="p">P09-P11</div><h3>語言與編譯器</h3><p>Jack 程式、語法分析、產生 VM</p></div>
+          <div class="flow-step"><div class="p">P12</div><h3>Operating System</h3><p>Math / Memory / Screen / I/O 等服務</p></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="kicker">03 / ASSIGNMENTS</div>
+        <h2 class="section-title">作業整理（每份作業在做什麼 / 學到什麼）</h2>
+        <p class="section-desc">點開每個作業可查看細節；右側目錄可快速跳轉，報告時不用一路往下滑。</p>
+        <div class="toolbar">
+          <button class="btn" type="button" onclick="document.querySelectorAll('details.project').forEach(d=>d.open=true)">展開全部</button>
+          <button class="btn" type="button" onclick="document.querySelectorAll('details.project').forEach(d=>d.open=false)">收合全部</button>
+          <span class="hint">建議報告時：先看總覽/路徑，再依目錄跳到重點作業。</span>
+        </div>
+        <div class="projects">
+          <details class="project" id="p01" open>
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 01</div></div>
+              <div class="sum-main"><h3>布林邏輯與基本邏輯閘</h3><p>用最小元件 NAND 組出整套基本邏輯元件。</p></div>
+              <div class="sum-right"><a class="plink" href="../01" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Nand</span><span class="tag">Not/And/Or/Xor</span><span class="tag">Mux/DMux</span><span class="tag">16-bit</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>只允許使用 NAND（與已做出的元件），實作 Not、And、Or、Xor、Mux、DMux。</li><li>把 1-bit 元件擴充成 16-bit（Not16/And16/Or16/Mux16）。</li><li>實作多路版本：Or8Way、Mux4Way16、Mux8Way16、DMux4Way、DMux8Way。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>任何複雜的數位邏輯都能由最基本的 NAND 組合出來。</li><li>布林函數、真值表與 HDL 實作之間的對應關係。</li><li>抽象化的第一步：先做小元件，再拿它當積木蓋更大的元件。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p02">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 02</div></div>
+              <div class="sum-main"><h3>布林算術與 ALU</h3><p>把邏輯閘往上堆成能計算的算術單元。</p></div>
+              <div class="sum-right"><a class="plink" href="../02" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">HalfAdder</span><span class="tag">FullAdder</span><span class="tag">Add16</span><span class="tag">ALU</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>實作 HalfAdder、FullAdder、Add16、Inc16。</li><li>完成 Hack ALU：依控制位元（zx/nx/zy/ny/f/no）輸出不同運算結果。</li><li>產生 zr、ng 旗標，提供後續 CPU 做跳轉判斷。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>二進位加法如何由邏輯閘實現（carry 的傳遞）。</li><li>ALU 如何用少量控制位元支援多種運算。</li><li>硬體「計算」其實是被設計好的資料流與控制訊號。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p03">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 03</div></div>
+              <div class="sum-main"><h3>時序邏輯與記憶體</h3><p>讓電路從「只能算」進化到「能記住狀態」。</p></div>
+              <div class="sum-right"><a class="plink" href="../03" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">DFF</span><span class="tag">Register</span><span class="tag">RAM8~16K</span><span class="tag">PC</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>以 DFF 為基礎做出 Bit、Register。</li><li>由小到大組出 RAM8、RAM64、RAM512、RAM4K、RAM16K。</li><li>實作 Program Counter（PC），支援 reset / load / inc。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>組合邏輯與時序邏輯的差異：時序電路受 clock 與過去狀態影響。</li><li>記憶體如何用 address 與 load 控制組織起來。</li><li>PC 是程式能一行一行執行的關鍵。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p04">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 04</div></div>
+              <div class="sum-main"><h3>機器語言（Hack Assembly）</h3><p>直接用低階指令操作 CPU 與記憶體。</p></div>
+              <div class="sum-right"><a class="plink" href="../04" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Hack ASM</span><span class="tag">Mult.asm</span><span class="tag">Fill.asm</span><span class="tag">I/O</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>撰寫 <code>Mult.asm</code>：計算 R0×R1，結果存入 R2。</li><li>撰寫 <code>Fill.asm</code>：偵測鍵盤輸入，將螢幕變黑或變白。</li><li>使用 A 指令、C 指令、標籤與跳轉完成流程控制。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>高階的迴圈/條件判斷，在底層就是比較與跳轉（jump）。</li><li>Memory-mapped I/O：鍵盤與螢幕是固定記憶體位址。</li><li>直接面對硬體限制時，程式設計要非常精確。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p05">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 05</div></div>
+              <div class="sum-main"><h3>電腦架構（CPU / Memory / Computer）</h3><p>把硬體模組組成一台能跑程式的 Hack 電腦。</p></div>
+              <div class="sum-right"><a class="plink" href="../05" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">CPU.hdl</span><span class="tag">Memory.hdl</span><span class="tag">Computer.hdl</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>實作 Memory：整合 RAM16K、Screen、Keyboard 的位址空間。</li><li>實作 CPU：完成取指、解碼、執行、寫回與 PC 控制。</li><li>實作 Computer：把 ROM、CPU、Memory 接起來執行程式。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>CPU 的 fetch-decode-execute 迴圈如何在硬體中實現。</li><li>A/D 暫存器、ALU、PC、控制位元如何協同運作。</li><li>電腦是清楚分工的模組整合結果。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p06">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 06</div></div>
+              <div class="sum-main"><h3>Assembler（組譯器）</h3><p>把組合語言翻成機器看得懂的 16-bit 二進位。</p></div>
+              <div class="sum-right"><a class="plink" href="../06" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Parser</span><span class="tag">Code</span><span class="tag">SymbolTable</span><span class="tag">Two-Pass</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>讀取 <code>.asm</code>，解析 A 指令、C 指令與標籤。</li><li>建立符號表，處理預定義符號、標籤與變數位址配置。</li><li>用 Two-Pass 方式輸出 <code>.hack</code> 機器碼。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>組合語言與機器碼的編碼規則（A/C instruction）。</li><li>Two-Pass 的必要性：先掃標籤，才能處理 forward reference。</li><li>翻譯器的基本結構：解析 → 查表 → 輸出。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p07">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 07</div></div>
+              <div class="sum-main"><h3>VM I：堆疊運算與記憶體存取</h3><p>從硬體導向走向虛擬機抽象。</p></div>
+              <div class="sum-right"><a class="plink" href="../07" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Stack</span><span class="tag">Arithmetic</span><span class="tag">push/pop</span><span class="tag">Segments</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>實作 VM 指令翻譯：<code>add/sub/neg/eq/gt/lt/and/or/not</code>。</li><li>實作 <code>push/pop</code> 對應 local、argument、this、that、constant、static、temp、pointer。</li><li>把 .vm 程式轉成 Hack assembly。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>堆疊機（stack machine）如何用簡單規則完成運算。</li><li>VM segment 是記憶體抽象，讓高階語言不必直接碰實體位址。</li><li>一條 VM 指令背後可能對應多條組合語言。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p08">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 08</div></div>
+              <div class="sum-main"><h3>VM II：流程控制與函式呼叫</h3><p>補上程式真正需要的控制流程與函式機制。</p></div>
+              <div class="sum-right"><a class="plink" href="../08" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">label/goto</span><span class="tag">if-goto</span><span class="tag">function</span><span class="tag">call/return</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>實作 branching 指令：<code>label</code>、<code>goto</code>、<code>if-goto</code>。</li><li>實作 function calling：<code>function</code>、<code>call</code>、<code>return</code>。</li><li>處理多檔案 VM 程式與 bootstrap（初始化）流程。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>函式呼叫是呼叫堆疊框架（stack frame）的保存與恢復。</li><li>return address、LCL/ARG/THIS/THAT 等指標如何被管理。</li><li>程式語言的函式在底層是嚴謹的 calling convention。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p09">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 09</div></div>
+              <div class="sum-main"><h3>Jack 高階語言應用程式</h3><p>站在自己打造的平台上，實際寫高階程式。</p></div>
+              <div class="sum-right"><a class="plink" href="../09" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Jack</span><span class="tag">OOP</span><span class="tag">Game/App</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>使用 Jack 語言撰寫應用程式（資料夾中包含 Square 等範例/作品）。</li><li>練習 class、method、field、constructor、do/let/if/while 等語法。</li><li>透過 OS 類別（Screen/Keyboard/Memory 等）與硬體互動。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>高階語言的可讀性與效率，建立在底層工具鏈之上。</li><li>物件導向程式在 Jack 平台中的寫法與限制。</li><li>理解之後編譯器要把這些語法轉成什麼。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p10">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 10</div></div>
+              <div class="sum-main"><h3>編譯器 I：語法分析（Tokenizer / Parser）</h3><p>把 Jack 原始碼拆解成有結構的語法樹。</p></div>
+              <div class="sum-right"><a class="plink" href="../10" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Tokenizer</span><span class="tag">Parser</span><span class="tag">XML</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>把 <code>.jack</code> 切成 tokens（關鍵字、符號、識別字、常數）。</li><li>依 Jack 文法解析成結構化輸出（XML）。</li><li>處理 class、subroutine、statements、expressions 等語法結構。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>編譯器前端核心：詞彙分析與語法分析。</li><li>程式碼不是純文字，而是有層次的語法結構。</li><li>用 grammar 驅動實作，能讓複雜問題變得可控。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p11">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 11</div></div>
+              <div class="sum-main"><h3>編譯器 II：程式碼產生（Code Generation）</h3><p>把 Jack 程式真正轉成可執行的 VM 指令。</p></div>
+              <div class="sum-right"><a class="plink" href="../11" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Symbol Table</span><span class="tag">VM Code</span><span class="tag">Expressions</span><span class="tag">Objects</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>建立符號表，管理 class / subroutine scope 的變數資訊。</li><li>把 statements 與 expressions 轉成 VM 指令。</li><li>處理物件建構、方法呼叫、陣列存取與字串常數。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>語法結構如何對應到語意與程式碼。</li><li>變數名稱在編譯後會變成 segment/index 等底層位址資訊。</li><li>編譯器是連接人類可讀程式與機器可執行表示的核心工具。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p12">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 12</div></div>
+              <div class="sum-main"><h3>作業系統（Jack OS）</h3><p>為 Hack 平台補上應用程式需要的基礎服務。</p></div>
+              <div class="sum-right"><a class="plink" href="../12" target="_blank" onclick="event.stopPropagation()">開啟資料夾 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Math</span><span class="tag">Memory</span><span class="tag">Screen</span><span class="tag">Output</span><span class="tag">Keyboard</span><span class="tag">Sys</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>實作 OS 類別：Math、Memory、Array、String、Screen、Output、Keyboard、Sys。</li><li>提供乘除法、記憶體配置、繪圖、文字輸出、鍵盤輸入、程式啟動等功能。</li><li>透過 memory-mapped I/O 與底層硬體互動（SCREEN、KBD）。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>OS 也可以是支撐程式執行的一組關鍵服務。</li><li>抽象層讓應用程式不用自己處理每個像素或鍵盤掃描碼。</li><li>理解軟硬體交界處的設計方式（API + 記憶體映射 + 資源管理）。</li></ul></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="project" id="p13">
+            <summary class="project-sum">
+              <div class="sum-left"><div class="project-id">PROJECT 13 / FINAL</div></div>
+              <div class="sum-main"><h3>課程總結與延伸方向</h3><p>回頭看整條系統鏈，理解每一層為什麼存在。</p></div>
+              <div class="sum-right"><a class="plink" href="../week14/README.md" target="_blank" onclick="event.stopPropagation()">開啟期末總結 →</a><span class="chev">›</span></div>
+            </summary>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Review</span><span class="tag">System Thinking</span><span class="tag">Next Steps</span></div>
+              <div class="detail-grid">
+                <div class="detail"><h4><span class="dot"></span>這個作業在做什麼</h4><ul><li>整理整學期 Nand2Tetris 的學習路徑與各層對應關係。</li><li>回顧從 NAND 到 Jack/OS 的完整工具鏈。</li><li>思考後續可延伸的優化方向（編譯器、VM、OS、硬體）。</li></ul></div>
+                <div class="detail"><h4><span class="dot learn"></span>學到什麼</h4><ul><li>計算機系統最重要的觀念是分層與介面。</li><li>一個看似簡單的程式執行，背後經過多層轉換與協作。</li><li>能把複雜系統拆開理解，也就更有能力去設計與除錯。</li></ul></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="notes">
+        <div class="kicker">04 / SUPPORTING NOTES</div>
+        <h2 class="section-title">補充筆記與報告材料</h2>
+        <p class="section-desc">除了各章作業檔案，這些筆記也幫助我把課堂內容與實作串起來。</p>
+        <div class="notes">
+          <article class="note"><div class="label">WEEK 08</div><h3>IC 設計與 EDA</h3><p>補充硬體設計工具鏈（EDA）與晶片設計流程，讓 HDL/電路實作連到實際產業脈絡。</p><a href="../week8/README.md" target="_blank">查看 week8 筆記 →</a></article>
+          <article class="note"><div class="label">WEEK 09</div><h3>每週檢驗表</h3><p>整理每週主題與繳交狀態，對照 Project 1-12、CPU 電路圖與期末總結的位置，方便快速檢查。</p><a href="../week9/README.md" target="_blank">查看 week9 筆記 →</a></article>
+          <article class="note"><div class="label">PROJECT 06 README</div><h3>Assembler 實作說明</h3><p>整理 Hack 指令格式、符號表與 Two-Pass 組譯流程，說明組合語言如何翻譯成機器碼。</p><a href="../06/README.md" target="_blank">查看 06 README →</a></article>
+          <article class="note"><div class="label">PROJECT 12 README</div><h3>Jack OS 設計說明</h3><p>整理 8 個 OS 類別的角色與設計重點，說明作業系統如何在 Hack 平台上提供基礎服務。</p><a href="../12/README.md" target="_blank">查看 12 README →</a></article>
+        </div>
+      </section>
+
+      <section id="takeaways">
+        <div class="kicker">05 / REFLECTION</div>
+        <h2 class="section-title">學習收穫</h2>
+        <p class="section-desc">這學期最大的收穫，是把「電腦怎麼運作」從抽象名詞變成可以自己追蹤的實作過程。</p>
+        <div class="takeaways">
+          <div class="takeaway"><h3>1. 我能從底層理解上層</h3><p>能理解程式背後經過編譯、翻譯、載入與 CPU 執行等多層轉換，不再只把執行過程當黑盒子。</p></div>
+          <div class="takeaway"><h3>2. 抽象化是工程的核心</h3><p>只要介面定義清楚，系統就能持續擴大而不失控。這個觀念也適用在一般軟體開發。</p></div>
+          <div class="takeaway"><h3>3. 測試讓複雜系統可被建立</h3><p>每章都有對應測試與比較檔，讓我體會到系統是靠小步驟、可驗證、可回頭修正累積起來的。</p></div>
+          <div class="takeaway"><h3>4. 硬體與軟體其實是連續的</h3><p>CPU、組譯器、VM、編譯器、OS 在這門課被一條清楚路徑串起來，讓我對計算機系統有了整體觀。</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-inner">
+          <div>
+            <div><strong style="color:#17212b">Nand2Tetris 課程總結報告</strong>｜劉甄娜 111410510</div>
+            <div style="margin-top:6px">金門大學資訊工程學系｜115 學年上學期 計算機結構</div>
+          </div>
+          <div>
+            <a href="https://github.com/znn-07/_10" target="_blank" rel="noopener">GitHub Repo</a>
+            &nbsp;|&nbsp;
+            <a href="../week14/README.md" target="_blank" rel="noopener">期末總結原文</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
